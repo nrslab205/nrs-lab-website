@@ -34,6 +34,7 @@
         <a href="#news">News</a>
         <a href="#contact">Contact</a>
       </nav>
+      <button id="themeToggle" class="theme-toggle-btn" title="Toggle Dark/Light Mode">🌙</button>
     </div>
   </header>
 
@@ -224,6 +225,105 @@ document.addEventListener("click", (e) => {
     openProfile(heading.textContent.trim());
   }
 });
+</script>
+<!-- ===== Interactive 3D Protein Viewer Section ===== -->
+<section class="mol-section bg-light">
+  <div class="container">
+    <h2 class="section-title">Interactive 3D Molecular Viewer</h2>
+    <p style="margin-bottom: 10px; opacity: 0.85;">Drag to rotate, scroll to zoom — explore our target protein structures directly in 3D.</p>
+    <div id="mol-container" class="mol-viewer-box"></div>
+    <div class="mol-controls">
+      <button class="mol-btn" onclick="loadPDB('8JLY')">α-Synuclein Nanobody (8JLY)</button>
+      <button class="mol-btn" onclick="loadPDB('6H6B')">α-Synuclein Fibril (6H6B)</button>
+      <button class="mol-btn" onclick="loadPDB('6PGN')">PagF Enzyme (6PGN)</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ask NRS Lab Chatbot Widget ===== -->
+<button class="chat-fab" onclick="toggleChat()" title="Ask NRS Lab">💬</button>
+<div id="chatWindow" class="chat-window">
+  <div class="chat-header">
+    <span>Ask NRS Lab</span>
+    <span style="cursor:pointer; font-size:18px;" onclick="toggleChat()">&times;</span>
+  </div>
+  <div id="chatBody" class="chat-body">
+    <div class="chat-msg bot">Namaste! Ask me about <b>Dr. Nitu R. Singh</b>, our <b>research</b>, <b>team members</b>, <b>location</b>, or how to <b>apply/join</b> Lab 205.</div>
+  </div>
+  <div class="chat-input-row">
+    <input id="chatInput" type="text" placeholder="Type your question..." onkeypress="if(event.key==='Enter') sendChat()" />
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<script>
+// ===== 1. Dark / Light Mode =====
+const themeBtn = document.getElementById("themeToggle");
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    themeBtn.textContent = document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+  });
+}
+
+// ===== 2. 3Dmol.js Protein Viewer =====
+let molViewer = null;
+function loadPDB(pdbId) {
+  const el = document.getElementById("mol-container");
+  if (!el || typeof $3Dmol === "undefined") return;
+  if (!molViewer) {
+    molViewer = $3Dmol.createViewer(el, { backgroundColor: "black" });
+  } else {
+    molViewer.clear();
+  }
+  $3Dmol.download("pdb:" + pdbId, molViewer, {}, function() {
+    molViewer.setStyle({}, { cartoon: { color: "spectrum" } });
+    molViewer.zoomTo();
+    molViewer.render();
+    molViewer.spin("y", 0.4);
+  });
+}
+window.addEventListener("load", () => {
+  setTimeout(() => loadPDB("8JLY"), 500);
+});
+
+// ===== 3. Ask NRS Lab Chatbot =====
+function toggleChat() {
+  document.getElementById("chatWindow").classList.toggle("open");
+}
+
+function getBotReply(q) {
+  q = q.toLowerCase();
+  if (q.includes("pi") || q.includes("nitu") || q.includes("mam") || q.includes("ma'am") || q.includes("head")) {
+    return "<b>Dr. Nitu R. Singh</b> (Scientist D) is the Principal Investigator of NRS Lab (Lab 205), Pharmacology & Drug Discovery Division, CSIR-IICB, Kolkata. Email: <b>nitusingh.iicb@csir.res.in</b>";
+  }
+  if (q.includes("apply") || q.includes("join") || q.includes("intern") || q.includes("phd") || q.includes("postdoc")) {
+    return "Motivated candidates for PhD, Post-Doc, Project positions, or Internships can email their CV and a brief research statement to <b>nitusingh.iicb@csir.res.in</b>.";
+  }
+  if (q.includes("address") || q.includes("where") || q.includes("location") || q.includes("iicb")) {
+    return "Lab 205, Pharmacology & Drug Discovery Division, CSIR-Indian Institute of Chemical Biology (CSIR-IICB), 4 Raja S. C. Mullick Road, Jadavpur, Kolkata – 700032.";
+  }
+  if (q.includes("team") || q.includes("member") || q.includes("people") || q.includes("student")) {
+    return "Our team includes Dr. Nitu R. Singh (PI), Swagata (Postdoc), Debapriya Banerjee & Adarsh Mondal (PhD Scholars), Mona Lisa Bag (Project Associate), and Hritik Kumar (Intern, IIT ISM Dhanbad).";
+  }
+  if (q.includes("research") || q.includes("work") || q.includes("topic")) {
+    return "NRS Lab focuses on chemical biology, activity-based probes, quantitative mass spectrometry, protein aggregation, and neurodegenerative disorders.";
+  }
+  return "Thanks for asking! For specific inquiries, please contact Dr. Nitu R. Singh at <b>nitusingh.iicb@csir.res.in</b> or try asking about <i>PI, team, research, address, or how to apply</i>.";
+}
+
+function sendChat() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) return;
+  const body = document.getElementById("chatBody");
+  body.innerHTML += `<div class="chat-msg user">${text}</div>`;
+  input.value = "";
+  setTimeout(() => {
+    body.innerHTML += `<div class="chat-msg bot">${getBotReply(text)}</div>`;
+    body.scrollTop = body.scrollHeight;
+  }, 300);
+}
 </script>
 
 </body>

@@ -560,3 +560,186 @@ h1, h2, h3 {
 .hero {
   transition: background-image 1.2s ease-in-out !important;
 }
+/* ===== Dark / Light Mode Toggle ===== */
+.theme-toggle-btn {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+.theme-toggle-btn:hover {
+  transform: scale(1.08);
+}
+
+body.dark-mode {
+  background-color: #0b1120 !important;
+  color: #e2e8f0 !important;
+}
+body.dark-mode .site-header,
+body.dark-mode .profile-modal-box,
+body.dark-mode .chat-window,
+body.dark-mode .card,
+body.dark-mode .member-card,
+body.dark-mode .pi-card,
+body.dark-mode .contact-box {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .bg-light {
+  background-color: #0f172a !important;
+}
+body.dark-mode .nav-links a {
+  color: #e2e8f0 !important;
+}
+body.dark-mode .nav-links a:hover {
+  background: #334155 !important;
+  color: #fca5a5 !important;
+}
+body.dark-mode .theme-toggle-btn {
+  background: #334155;
+  border-color: #475569;
+  color: #fde047;
+}
+body.dark-mode .section-title,
+body.dark-mode .subsection-title,
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
+  color: #f8fafc !important;
+}
+
+/* ===== Interactive 3D Protein Viewer ===== */
+.mol-section {
+  text-align: center;
+  padding: 50px 20px;
+}
+.mol-viewer-box {
+  width: 100%;
+  max-width: 760px;
+  height: 400px;
+  margin: 20px auto;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid #334155;
+  background: #000000;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+.mol-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.mol-btn {
+  padding: 8px 16px;
+  background: #7a1e2c;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.mol-btn:hover {
+  background: #5c1520;
+}
+
+/* ===== Ask NRS Lab Chatbot Widget ===== */
+.chat-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #7a1e2c;
+  color: #ffffff;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(122, 30, 44, 0.4);
+  z-index: 9990;
+  transition: transform 0.2s ease;
+}
+.chat-fab:hover {
+  transform: scale(1.08);
+}
+.chat-window {
+  display: none;
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  width: 330px;
+  max-width: calc(100vw - 40px);
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  border: 1px solid #e5e7eb;
+  z-index: 9991;
+  overflow: hidden;
+  flex-direction: column;
+}
+.chat-window.open {
+  display: flex;
+}
+.chat-header {
+  background: #7a1e2c;
+  color: #ffffff;
+  padding: 12px 16px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-body {
+  padding: 14px;
+  height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+.chat-msg {
+  padding: 8px 12px;
+  border-radius: 10px;
+  max-width: 85%;
+  line-height: 1.45;
+}
+.chat-msg.bot {
+  background: #f1f5f9;
+  color: #1e293b;
+  align-self: flex-start;
+}
+.chat-msg.user {
+  background: #7a1e2c;
+  color: #ffffff;
+  align-self: flex-end;
+}
+.chat-input-row {
+  display: flex;
+  border-top: 1px solid #e5e7eb;
+}
+.chat-input-row input {
+  flex: 1;
+  border: none;
+  padding: 10px 12px;
+  outline: none;
+  font-size: 0.9rem;
+}
+.chat-input-row button {
+  background: #7a1e2c;
+  color: #ffffff;
+  border: none;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 500;
+}

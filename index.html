@@ -237,6 +237,13 @@ document.addEventListener("click", (e) => {
       <button class="mol-btn" onclick="loadPDB('6H6B')">α-Synuclein Fibril (6H6B)</button>
       <button class="mol-btn" onclick="loadPDB('1XQ8')">α-Synuclein Protein (1XQ8)</button>
     </div>
+        <div class="mol-style-controls">
+      <button class="mol-btn-sm active" onclick="setMolStyle('cartoon', this)">Cartoon</button>
+      <button class="mol-btn-sm" onclick="setMolStyle('surface', this)">Surface</button>
+      <button class="mol-btn-sm" onclick="setMolStyle('stick', this)">Stick</button>
+      <button class="mol-btn-sm" id="spinBtn" onclick="toggleSpin()">⏸ Pause Spin</button>
+      <button class="mol-btn-sm" onclick="resetMolView()">↺ Reset</button>
+    </div>
   </div>
 </section>
 

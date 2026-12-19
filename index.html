@@ -113,5 +113,117 @@
   </footer>
 
   <script src="script.js"></script>
+  <!-- ===== Profile Modal Popup HTML ===== -->
+<div id="profileModal" class="profile-modal-overlay" onclick="if(event.target === this) closeProfile()">
+  <div class="profile-modal-box">
+    <button class="profile-modal-close" onclick="closeProfile()">&times;</button>
+    <h2 id="modalName" style="margin-bottom: 4px;"></h2>
+    <p id="modalRole" class="modal-role"></p>
+    <div id="modalEduWrap">
+      <div class="modal-section-title">Education & Experience</div>
+      <p id="modalEdu" style="line-height: 1.6; color: #374151;"></p>
+    </div>
+    <div id="modalResearchWrap">
+      <div class="modal-section-title">Research Focus</div>
+      <p id="modalResearch" style="line-height: 1.6; color: #374151;"></p>
+    </div>
+    <a id="modalEmail" class="modal-email" href="#"></a>
+  </div>
+</div>
+
+<!-- ===== Interactive Profile & Hero Slideshow Script ===== -->
+<script>
+// 1. Auto-Sliding Hero Background
+const heroSlides = [
+  "hero-bg.png",
+  "hero-bg-2.png",
+  "team-group.jpg"
+];
+let currentSlide = 0;
+const heroEl = document.querySelector(".hero");
+if (heroEl && heroSlides.length > 0) {
+  setInterval(() => {
+    currentSlide = (currentSlide + 1) % heroSlides.length;
+    heroEl.style.setProperty(
+      "background",
+      `linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.85)), url('${heroSlides[currentSlide]}') center/cover no-repeat`,
+      "important"
+    );
+  }, 4000);
+}
+
+// 2. Clickable Profile Details Data
+const profileDetails = {
+  "Dr. Nitu R. Singh": {
+    role: "Principal Investigator · Scientist D",
+    edu: "PhD (2015), ACTREC, Navi Mumbai · National Postdoctoral Fellow (2017–2019), IIT Bombay · DBT-Research Associate (2020–2021), RCB, Faridabad.",
+    research: "Using chemical biology approaches, activity-based probes, quantitative mass spectrometry, high-resolution imaging, and preclinical evaluation to dissect disease-relevant protein networks, PTMs, and diagnostic biomarkers.",
+    email: "nitusingh.iicb@csir.res.in"
+  },
+  "Swagata": {
+    role: "Postdoctoral Fellow",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Debapriya Banerjee": {
+    role: "PhD Scholar",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Adarsh Mondal": {
+    role: "PhD Scholar",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Mona Lisa Bag": {
+    role: "Project Associate",
+    edu: "CSIR-Indian Institute of Chemical Biology, Kolkata",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205).",
+    email: ""
+  },
+  "Hritik Kumar": {
+    role: "Intern (M.Tech, IIT (ISM) Dhanbad)",
+    edu: "M.Tech, IIT (ISM) Dhanbad · B.Pharm, Guru Ghasidas Vishwavidyalaya",
+    research: "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+    email: ""
+  }
+};
+
+function openProfile(name) {
+  const data = profileDetails[name];
+  if (!data) return;
+  document.getElementById("modalName").textContent = name;
+  document.getElementById("modalRole").textContent = data.role;
+  document.getElementById("modalEdu").textContent = data.edu;
+  document.getElementById("modalResearch").textContent = data.research;
+  const emailEl = document.getElementById("modalEmail");
+  if (data.email) {
+    emailEl.style.display = "inline-block";
+    emailEl.href = "mailto:" + data.email;
+    emailEl.textContent = "✉ " + data.email;
+  } else {
+    emailEl.style.display = "none";
+  }
+  document.getElementById("profileModal").classList.add("open");
+}
+
+function closeProfile() {
+  document.getElementById("profileModal").classList.remove("open");
+}
+
+// Make PI card & Member cards clickable automatically
+document.addEventListener("click", (e) => {
+  const card = e.target.closest(".pi-card, .member-card");
+  if (!card) return;
+  const heading = card.querySelector("h3, h4, strong");
+  if (heading && profileDetails[heading.textContent.trim()]) {
+    openProfile(heading.textContent.trim());
+  }
+});
+</script>
+
 </body>
 </html>

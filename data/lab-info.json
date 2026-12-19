@@ -1,9 +1,10 @@
 {
   "shortName": "NRS Lab",
   "fullName": "Neurodegenerative Research and Signaling Lab",
-  "room": "Lab 205",
+  "labNumber": "Lab 205",
   "piName": "Dr. Nitu R. Singh",
-  "mission": "Investigating molecular signaling pathways, protein aggregation, and therapeutic nanobody and biomaterial approaches for neurodegenerative disorders.",
-  "address": "Lab 205, Neurodegenerative Research and Signaling Lab",
-  "email": "contact@example.com"
+  "tagline": "Investigating molecular signaling pathways, protein aggregation, and therapeutic nanobody and biomaterial approaches for neurodegenerative disorders.",
+  "address": "Lab 205, Neurodegenerative Research and Signaling Lab, Pharmacology & Drug Discovery Division, CSIR-Indian Institute of Chemical Biology, 4 Raja S. C. Mullick Road, Jadavpur, Kolkata – 700032",
+  "email": "nitusingh.iicb@csir.res.in",
+  "joinText": "Motivated candidates interested in PhD, Post-Doc, Project positions, or Internships are welcome to email Dr. Nitu R. Singh with their CV and a brief statement of research interest."
 }

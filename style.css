@@ -831,6 +831,24 @@ header {
   background: #ffffff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
+/* ===== Fix Meet the Team Button Visibility ===== */
+.hero a[href*="people"],
+.hero-section a[href*="people"],
+.btn-secondary,
+.btn-outline {
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  transition: all 0.25s ease;
+}
+
+.hero a[href*="people"]:hover,
+.hero-section a[href*="people"]:hover,
+.btn-secondary:hover,
+.btn-outline:hover {
+  background: #ffffff !important;
+  color: #800020 !important;
+}
 
 .reveal-section.visible {
   opacity: 1;

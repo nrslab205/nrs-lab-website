@@ -41,7 +41,7 @@
   <!-- Hero Section -->
   <section id="home" class="hero">
     <div class="container">
-<p class="hero-tag" id="lab-room">CSIR-IICB, Kolkata · Principal Investigator: Dr. Nitu R. Singh</p>
+      <p class="hero-tag" id="lab-room">Lab 205 · Principal Investigator: Dr. Nitu R. Singh</p>
       <h1 id="hero-title">Neurodegenerative Research and Signaling Lab</h1>
       <p class="hero-desc" id="hero-mission">
         Investigating molecular signaling pathways, protein aggregation, and therapeutic nanobody/biomaterial approaches for neurodegenerative disorders.
@@ -349,7 +349,8 @@ function resetMolView() {
 
 // ===== Animated Molecular Network Background (Hero Section) =====
 function initMolecularNetwork() {
-const hero = document.querySelector("header, .hero, .hero-section") || document.body;
+ const hero = document.querySelector(".hero, .hero-section");
+if (!hero) return;
   if (!hero || document.getElementById("mol-net-canvas")) return;
   const canvas = document.createElement("canvas");
   canvas.id = "mol-net-canvas";

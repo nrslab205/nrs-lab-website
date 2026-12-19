@@ -1,11 +1,32 @@
 {
-  "items": [
+  "publications": [
     {
-      "title": "Add your latest publication title here",
-      "authors": "Author 1, Author 2, Nitu R. Singh",
-      "journal": "Journal Name",
-      "year": "2026",
-      "link": ""
+      "title": "Rational Computational Workflow for Structure-Guided Discovery of a Novel USP7 Inhibitor",
+      "authors": "Srivastava M et al.",
+      "journal": "Journal of Chemical Information and Modeling",
+      "year": "2025",
+      "doi": "https://doi.org/10.1021/acs.jcim.4c01400"
+    },
+    {
+      "title": "Dengue infection inhibition small molecule study",
+      "authors": "Gaur KK et al.",
+      "journal": "EMBO Molecular Medicine",
+      "year": "2024",
+      "doi": "https://doi.org/10.1038/s44321-024-00137-8"
+    },
+    {
+      "title": "α-Synuclein Aggregation Intermediates & Fibril Polymorphs",
+      "authors": "Mehra S et al.",
+      "journal": "Journal of Molecular Biology",
+      "year": "2022",
+      "doi": "https://doi.org/10.1016/j.jmb.2022.167761"
+    },
+    {
+      "title": "Regulatory loop residues in serine protease HtrA2",
+      "authors": "Parui AL, Singh N et al.",
+      "journal": "Biochemical and Biophysical Research Communications",
+      "year": "2022",
+      "doi": "https://doi.org/10.1016/j.bbrc.2022.01.042"
     }
   ]
 }

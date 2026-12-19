@@ -1,40 +1,45 @@
 {
-  "pi": {
-    "name": "Dr. Nitu R. Singh",
-    "role": "Scientist-D & Principal Investigator",
-    "bio": "Leading the Neurodegenerative Research and Signaling Lab (Lab 205) with a focus on molecular signaling, protein engineering, and translational therapeutics.",
-    "email": "contact@example.com",
-    "photo": ""
-  },
   "members": [
     {
-      "name": "Post-Doc Fellow Name",
-      "role": "Post-Doctoral Fellow",
-      "topic": "Research area / project title",
+      "name": "Dr. Nitu R. Singh",
+      "role": "Principal Investigator · Scientist D",
+      "bio": "PhD (ACTREC, Navi Mumbai); NPDF (IIT Bombay); DBT-RA (RCB, Faridabad). Pharmacology & Drug Discovery Division, CSIR-IICB.",
+      "email": "nitusingh.iicb@csir.res.in",
       "photo": ""
     },
     {
-      "name": "PhD Scholar 1 Name",
+      "name": "Swagata",
+      "role": "Postdoctoral Fellow",
+      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
+      "photo": ""
+    },
+    {
+      "name": "Debapriya Banerjee",
       "role": "PhD Scholar",
-      "topic": "Research area / project title",
+      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
       "photo": ""
     },
     {
-      "name": "PhD Scholar 2 Name",
+      "name": "Adarsh Mondal",
       "role": "PhD Scholar",
-      "topic": "Research area / project title",
+      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
       "photo": ""
     },
     {
-      "name": "Project Staff Name",
-      "role": "Project Associate / Staff",
-      "topic": "Research area / project title",
+      "name": "Mona Lisa Bag",
+      "role": "Project Associate",
+      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "email": "",
       "photo": ""
     },
     {
       "name": "Hritik Kumar",
-      "role": "Intern",
-      "topic": "Nanobody engineering, hydrogels, and computational structural biology",
+      "role": "Intern (M.Tech, IIT (ISM) Dhanbad)",
+      "bio": "Working on nanoparticles, EDC/NHS chemistry, protein labeling, nanobody engineering, and mucoadhesive hydrogels.",
+      "email": "",
       "photo": ""
     }
   ]

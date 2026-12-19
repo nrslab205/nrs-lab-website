@@ -275,6 +275,9 @@ if (themeBtn) {
 
 // ===== 2. 3Dmol.js Protein Viewer =====
 let molViewer = null;
+let isSpinning = true;
+let currentStyle = 'cartoon';
+
 function loadPDB(pdbId) {
   const el = document.getElementById("mol-container");
   if (!el) return;
@@ -295,19 +298,133 @@ function loadPDB(pdbId) {
       el.innerHTML = "";
       molViewer = $3Dmol.createViewer(el, { backgroundColor: "#000000" });
       molViewer.addModel(pdbData, "pdb");
-      molViewer.setStyle({}, { cartoon: { color: "spectrum" } });
+      applyMolStyle(currentStyle);
       molViewer.zoomTo();
       molViewer.render();
-      molViewer.spin("y", 0.5);
+      if (isSpinning) molViewer.spin("y", 0.5);
     })
     .catch(err => {
-      el.innerHTML = "<p style='color:#fca5a5; padding-top:180px; font-family:sans-serif;'>Could not load " + pdbId + ". Please click the button again.</p>";
+      el.innerHTML = "<p style='color:#fca5a5; padding-top:180px; font-family:sans-serif;'>Could not load " + pdbId + ". Please click again.</p>";
       console.error(err);
     });
 }
 
+function applyMolStyle(style) {
+  if (!molViewer) return;
+  molViewer.removeAllSurfaces();
+  molViewer.setStyle({}, {});
+  if (style === 'cartoon') {
+    molViewer.setStyle({}, { cartoon: { color: "spectrum" } });
+  } else if (style === 'stick') {
+    molViewer.setStyle({}, { stick: { colorscheme: "Jmol", radius: 0.15 } });
+  } else if (style === 'surface') {
+    molViewer.setStyle({}, { cartoon: { color: "spectrum", opacity: 0.6 } });
+    molViewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.75, color: "white" });
+  }
+  molViewer.render();
+}
+
+function setMolStyle(style, btn) {
+  currentStyle = style;
+  document.querySelectorAll('.mol-style-controls .mol-btn-sm').forEach(b => {
+    if (b.id !== 'spinBtn' && b.textContent.indexOf('Reset') === -1) b.classList.remove('active');
+  });
+  if (btn) btn.classList.add('active');
+  applyMolStyle(style);
+}
+
+function toggleSpin() {
+  if (!molViewer) return;
+  isSpinning = !isSpinning;
+  molViewer.spin(isSpinning ? "y" : false, 0.5);
+  const btn = document.getElementById("spinBtn");
+  if (btn) btn.textContent = isSpinning ? "⏸ Pause Spin" : "▶ Play Spin";
+}
+
+function resetMolView() {
+  if (!molViewer) return;
+  molViewer.zoomTo();
+  molViewer.render();
+}
+
+// ===== Animated Molecular Network Background (Hero Section) =====
+function initMolecularNetwork() {
+  const hero = document.querySelector("header, .hero, .hero-section") || document.body;
+  if (!hero || document.getElementById("mol-net-canvas")) return;
+  const canvas = document.createElement("canvas");
+  canvas.id = "mol-net-canvas";
+  hero.style.position = "relative";
+  hero.style.overflow = "hidden";
+  hero.insertBefore(canvas, hero.firstChild);
+
+  const ctx = canvas.getContext("2d");
+  let w, h, nodes = [];
+  const count = 45;
+
+  function resize() {
+    w = canvas.width = hero.offsetWidth || window.innerWidth;
+    h = canvas.height = hero.offsetHeight || 400;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  for (let i = 0; i < count; i++) {
+    nodes.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 2.2 + 1.2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx; a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(128, 0, 32, 0.35)";
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 110) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(128, 0, 32, ${(1 - dist / 110) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ===== Smooth Scroll Reveal =====
+function initScrollReveal() {
+  const sections = document.querySelectorAll("section");
+  sections.forEach(s => s.classList.add("reveal-section"));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add("visible");
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => observer.observe(s));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => loadPDB("8JLY"), 500);
+  initMolecularNetwork();
+  initScrollReveal();
 });
 // ===== 3. Ask NRS Lab Chatbot =====
 function toggleChat() {

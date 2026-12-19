@@ -2,6 +2,8 @@
   "shortName": "NRS Lab",
   "fullName": "Neurodegenerative Research and Signaling Lab",
   "labNumber": "Lab 205",
+    "room": "CSIR-IICB, Kolkata",
+  "labRoom": "CSIR-IICB, Kolkata",
   "piName": "Dr. Nitu R. Singh",
   "tagline": "Investigating molecular signaling pathways, protein aggregation, and therapeutic nanobody and biomaterial approaches for neurodegenerative disorders.",
   "address": "Lab 205, Neurodegenerative Research and Signaling Lab, Pharmacology & Drug Discovery Division, CSIR-Indian Institute of Chemical Biology, 4 Raja S. C. Mullick Road, Jadavpur, Kolkata – 700032",

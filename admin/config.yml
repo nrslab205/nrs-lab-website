@@ -1,0 +1,80 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: "site_data"
+    label: "Lab Website Content"
+    files:
+      - label: "Lab Info & Contact"
+        name: "lab_info"
+        file: "data/lab-info.json"
+        fields:
+          - { label: "Short Name", name: "shortName", widget: "string" }
+          - { label: "Full Lab Name", name: "fullName", widget: "string" }
+          - { label: "Lab Room", name: "room", widget: "string" }
+          - { label: "PI Name", name: "piName", widget: "string" }
+          - { label: "Mission Statement", name: "mission", widget: "text" }
+          - { label: "Address", name: "address", widget: "string" }
+          - { label: "Contact Email", name: "email", widget: "string" }
+
+      - label: "Team Members (PI & Lab Members)"
+        name: "members"
+        file: "data/members.json"
+        fields:
+          - label: "Principal Investigator (PI)"
+            name: "pi"
+            widget: "object"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Bio", name: "bio", widget: "text" }
+              - { label: "Email", name: "email", widget: "string" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+          - label: "Lab Members"
+            name: "members"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Role", name: "role", widget: "string" }
+              - { label: "Research Topic", name: "topic", widget: "text" }
+              - { label: "Photo", name: "photo", widget: "image", required: false }
+
+      - label: "Research Areas"
+        name: "research"
+        file: "data/research.json"
+        fields:
+          - label: "Areas"
+            name: "areas"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+      - label: "Publications"
+        name: "publications"
+        file: "data/publications.json"
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Authors", name: "authors", widget: "string" }
+              - { label: "Journal", name: "journal", widget: "string" }
+              - { label: "Year", name: "year", widget: "string" }
+              - { label: "DOI / Paper Link", name: "link", widget: "string", required: false }
+
+      - label: "Latest News"
+        name: "news"
+        file: "data/news.json"
+        fields:
+          - label: "Items"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Date", name: "date", widget: "string" }
+              - { label: "News Text", name: "text", widget: "text" }

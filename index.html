@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NRS Lab | Neurodegenerative Research and Signaling Lab</title>
+  <meta name="description" content="Official website of Neurodegenerative Research and Signaling Lab (Lab 205), led by Dr. Nitu R. Singh, Scientist-D." />
+  
+  <!-- Professional Academic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="style.css" />
+  <!-- Netlify Identity Widget (Admin Login ke liye) -->
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <span class="brand-short" id="lab-short-name">NRS Lab</span>
+        <span class="brand-full" id="lab-full-name">Neurodegenerative Research and Signaling Lab</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home">Home</a>
+        <a href="#research">Research</a>
+        <a href="#people">People</a>
+        <a href="#publications">Publications</a>
+        <a href="#news">News</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <p class="hero-tag" id="lab-room">Lab 205 · Principal Investigator: Dr. Nitu R. Singh</p>
+      <h1 id="hero-title">Neurodegenerative Research and Signaling Lab</h1>
+      <p class="hero-desc" id="hero-mission">
+        Investigating molecular signaling pathways, protein aggregation, and therapeutic nanobody/biomaterial approaches for neurodegenerative disorders.
+      </p>
+      <div class="hero-actions">
+        <a href="#research" class="btn btn-primary">Explore Research</a>
+        <a href="#people" class="btn btn-outline">Meet the Team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest News Section -->
+  <section id="news" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Latest News & Updates</h2>
+      <div id="news-list" class="news-list"></div>
+    </div>
+  </section>
+
+  <!-- Research Section -->
+  <section id="research" class="section">
+    <div class="container">
+      <h2 class="section-title">Research Areas</h2>
+      <p class="section-subtitle">Our lab integrates wet-lab biochemistry, biomaterials, and computational structural biology.</p>
+      <div id="research-grid" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- People Section -->
+  <section id="people" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">People</h2>
+      <h3 class="subsection-title">Principal Investigator</h3>
+      <div id="pi-container" class="pi-card"></div>
+
+      <h3 class="subsection-title" style="margin-top: 3rem;">Lab Members</h3>
+      <div id="members-grid" class="members-grid"></div>
+    </div>
+  </section>
+
+  <!-- Publications Section -->
+  <section id="publications" class="section">
+    <div class="container">
+      <h2 class="section-title">Selected Publications</h2>
+      <div id="publications-list" class="pub-list"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">Contact & Join Us</h2>
+      <div class="contact-box">
+        <p><strong>Lab Address:</strong> <span id="contact-address">Lab 205, Neurodegenerative Research and Signaling Lab</span></p>
+        <p><strong>Email:</strong> <a id="contact-email" href="mailto:contact@example.com">contact@example.com</a></p>
+        <p style="margin-top: 1rem;">Motivated candidates interested in PhD, Post-Doc, Project positions, or Internships are welcome to email Dr. Nitu R. Singh with their CV and a brief statement of research interest.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> <span id="footer-lab-name">Neurodegenerative Research and Signaling Lab</span>. All rights reserved.</p>
+      <a href="/admin/" class="admin-link">Admin Login</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

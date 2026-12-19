@@ -1,0 +1,41 @@
+{
+  "pi": {
+    "name": "Dr. Nitu R. Singh",
+    "role": "Scientist-D & Principal Investigator",
+    "bio": "Leading the Neurodegenerative Research and Signaling Lab (Lab 205) with a focus on molecular signaling, protein engineering, and translational therapeutics.",
+    "email": "contact@example.com",
+    "photo": ""
+  },
+  "members": [
+    {
+      "name": "Post-Doc Fellow Name",
+      "role": "Post-Doctoral Fellow",
+      "topic": "Research area / project title",
+      "photo": ""
+    },
+    {
+      "name": "PhD Scholar 1 Name",
+      "role": "PhD Scholar",
+      "topic": "Research area / project title",
+      "photo": ""
+    },
+    {
+      "name": "PhD Scholar 2 Name",
+      "role": "PhD Scholar",
+      "topic": "Research area / project title",
+      "photo": ""
+    },
+    {
+      "name": "Project Staff Name",
+      "role": "Project Associate / Staff",
+      "topic": "Research area / project title",
+      "photo": ""
+    },
+    {
+      "name": "Hritik Kumar",
+      "role": "Intern",
+      "topic": "Nanobody engineering, hydrogels, and computational structural biology",
+      "photo": ""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "areas": [
+    {
+      "title": "Protein Aggregation & Neurodegeneration",
+      "description": "Studying the structural dynamics and molecular mechanisms underlying alpha-synuclein fibrils and related neurodegenerative pathways."
+    },
+    {
+      "title": "Nanobody Engineering & Structural Biology",
+      "description": "Rational design, point mutations, molecular docking, and molecular dynamics simulations of therapeutic nanobodies."
+    },
+    {
+      "title": "Biomaterials & Drug Delivery Systems",
+      "description": "Developing nanoparticles and thiolated mucoadhesive hydrogels for targeted and oral delivery of biologics."
+    }
+  ]
+}

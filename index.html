@@ -349,8 +349,7 @@ function resetMolView() {
 
 // ===== Animated Molecular Network Background (Hero Section) =====
 function initMolecularNetwork() {
- const hero = document.querySelector(".hero, .hero-section");
-if (!hero) return;
+const hero = document.querySelector("header");
   if (!hero || document.getElementById("mol-net-canvas")) return;
   const canvas = document.createElement("canvas");
   canvas.id = "mol-net-canvas";

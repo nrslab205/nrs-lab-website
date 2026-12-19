@@ -235,7 +235,6 @@ document.addEventListener("click", (e) => {
     <div class="mol-controls">
       <button class="mol-btn" onclick="loadPDB('8JLY')">α-Synuclein Nanobody (8JLY)</button>
       <button class="mol-btn" onclick="loadPDB('6H6B')">α-Synuclein Fibril (6H6B)</button>
-      <button class="mol-btn" onclick="loadPDB('6PGN')">PagF Enzyme (6PGN)</button>
     </div>
   </div>
 </section>
@@ -270,23 +269,38 @@ if (themeBtn) {
 let molViewer = null;
 function loadPDB(pdbId) {
   const el = document.getElementById("mol-container");
-  if (!el || typeof $3Dmol === "undefined") return;
-  if (!molViewer) {
-    molViewer = $3Dmol.createViewer(el, { backgroundColor: "black" });
-  } else {
-    molViewer.clear();
+  if (!el) return;
+  if (typeof $3Dmol === "undefined") {
+    el.innerHTML = "<p style='color:#fff; padding-top:180px; font-family:sans-serif;'>3D Engine loading...</p>";
+    setTimeout(() => loadPDB(pdbId), 800);
+    return;
   }
-  $3Dmol.download("pdb:" + pdbId, molViewer, {}, function() {
-    molViewer.setStyle({}, { cartoon: { color: "spectrum" } });
-    molViewer.zoomTo();
-    molViewer.render();
-    molViewer.spin("y", 0.4);
-  });
+
+  el.innerHTML = "<p style='color:#fff; padding-top:180px; font-family:sans-serif;'>Loading " + pdbId + " 3D structure...</p>";
+
+  fetch("https://files.rcsb.org/download/" + pdbId + ".pdb")
+    .then(res => {
+      if (!res.ok) throw new Error("PDB fetch failed");
+      return res.text();
+    })
+    .then(pdbData => {
+      el.innerHTML = "";
+      molViewer = $3Dmol.createViewer(el, { backgroundColor: "#000000" });
+      molViewer.addModel(pdbData, "pdb");
+      molViewer.setStyle({}, { cartoon: { color: "spectrum" } });
+      molViewer.zoomTo();
+      molViewer.render();
+      molViewer.spin("y", 0.5);
+    })
+    .catch(err => {
+      el.innerHTML = "<p style='color:#fca5a5; padding-top:180px; font-family:sans-serif;'>Could not load " + pdbId + ". Please click the button again.</p>";
+      console.error(err);
+    });
 }
-window.addEventListener("load", () => {
+
+document.addEventListener("DOMContentLoaded", () => {
   setTimeout(() => loadPDB("8JLY"), 500);
 });
-
 // ===== 3. Ask NRS Lab Chatbot =====
 function toggleChat() {
   document.getElementById("chatWindow").classList.toggle("open");

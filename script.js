@@ -16,7 +16,7 @@ async function initWebsite() {
   if (info) {
     document.getElementById('lab-short-name').textContent = info.shortName;
     document.getElementById('lab-full-name').textContent = info.fullName;
-    document.getElementById('lab-room').textContent = `${info.room} · Principal Investigator: ${info.piName}`;
+  document.getElementById('lab-room').textContent = `CSIR-IICB, Kolkata · Principal Investigator: Dr. Nitu R. Singh`;
     document.getElementById('hero-title').textContent = info.fullName;
     document.getElementById('hero-mission').textContent = info.mission;
     document.getElementById('contact-address').textContent = info.address;

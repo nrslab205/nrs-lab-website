@@ -1,44 +1,44 @@
 {
+  "pi": {
+    "name": "Dr. Nitu R. Singh",
+    "role": "Principal Investigator · Scientist D",
+    "bio": "PhD (ACTREC, Navi Mumbai); NPDF (IIT Bombay); DBT-RA (RCB, Faridabad). Pharmacology & Drug Discovery Division, CSIR-IICB, Kolkata.",
+    "email": "nitusingh.iicb@csir.res.in",
+    "photo": ""
+  },
   "members": [
-    {
-      "name": "Dr. Nitu R. Singh",
-      "role": "Principal Investigator · Scientist D",
-      "bio": "PhD (ACTREC, Navi Mumbai); NPDF (IIT Bombay); DBT-RA (RCB, Faridabad). Pharmacology & Drug Discovery Division, CSIR-IICB.",
-      "email": "nitusingh.iicb@csir.res.in",
-      "photo": ""
-    },
     {
       "name": "Swagata",
       "role": "Postdoctoral Fellow",
-      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""
     },
     {
       "name": "Debapriya Banerjee",
       "role": "PhD Scholar",
-      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""
     },
     {
       "name": "Adarsh Mondal",
       "role": "PhD Scholar",
-      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""
     },
     {
       "name": "Mona Lisa Bag",
       "role": "Project Associate",
-      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""
     },
     {
       "name": "Hritik Kumar",
       "role": "Intern (M.Tech, IIT (ISM) Dhanbad)",
-      "bio": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
+      "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""
     }

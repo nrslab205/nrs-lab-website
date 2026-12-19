@@ -743,3 +743,12 @@ body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
   cursor: pointer;
   font-weight: 500;
 }
+/* ===== Move Ask NRS Chatbot Above Netlify Badge ===== */
+.chat-fab {
+  bottom: 85px !important;
+  right: 24px !important;
+}
+.chat-window {
+  bottom: 155px !important;
+  right: 24px !important;
+}

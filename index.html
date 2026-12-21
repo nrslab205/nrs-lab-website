@@ -151,6 +151,7 @@ if (heroEl && heroSlides.length > 0) {
       `linear-gradient(rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.85)), url('${heroSlides[currentSlide]}') center/cover no-repeat`,
       "important"
     );
+    heroEl.style.setProperty("background-position", "center 20%", "important");
   }, 4000);
 }
 

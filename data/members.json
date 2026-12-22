@@ -8,11 +8,12 @@
   },
   "members": [
     {
-      "name": "Swagata",
-      "role": "Postdoctoral Fellow",
+       "name": "Adarsha Mondal",
+      "role": "PhD Scholar",
       "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""
+     
     },
     {
       "name": "Debapriya Banerjee",
@@ -22,15 +23,15 @@
       "photo": ""
     },
     {
-      "name": "Adarsh Mondal",
-      "role": "PhD Scholar",
+         "name": "Mona Lisa Bag",
+      "role": "Project Associate",
       "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""
     },
     {
-      "name": "Mona Lisa Bag",
-      "role": "Project Associate",
+       "name": "Swagata",
+      "role": "Postdoctoral Fellow",
       "research": "Neurodegenerative Research and Signaling Lab (Lab 205), CSIR-IICB.",
       "email": "",
       "photo": ""

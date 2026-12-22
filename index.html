@@ -105,12 +105,30 @@
       </div>
     </div>
   </section>
-
+<!-- ===== Interactive 3D Protein Viewer Section ===== -->
+<section class="mol-section bg-light">
+  <div class="container">
+    <h2 class="section-title">Interactive 3D Molecular Viewer</h2>
+    <p style="margin-bottom: 10px; opacity: 0.85;">Drag to rotate, scroll to zoom — explore our target protein structures directly in 3D.</p>
+    <div id="mol-container" class="mol-viewer-box"></div>
+    <div class="mol-controls">
+      <button class="mol-btn" onclick="loadPDB('8JLY')">α-Synuclein Nanobody (8JLY)</button>
+      <button class="mol-btn" onclick="loadPDB('6H6B')">α-Synuclein Fibril (6H6B)</button>
+      <button class="mol-btn" onclick="loadPDB('1XQ8')">α-Synuclein Protein (1XQ8)</button>
+    </div>
+        <div class="mol-style-controls">
+      <button class="mol-btn-sm active" onclick="setMolStyle('cartoon', this)">Cartoon</button>
+      <button class="mol-btn-sm" onclick="setMolStyle('surface', this)">Surface</button>
+      <button class="mol-btn-sm" onclick="setMolStyle('stick', this)">Stick</button>
+      <button class="mol-btn-sm" id="spinBtn" onclick="toggleSpin()">⏸ Pause Spin</button>
+      <button class="mol-btn-sm" onclick="resetMolView()">↺ Reset</button>
+    </div>
+  </div>
+</section>
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>&copy; <span id="year"></span> <span id="footer-lab-name">Neurodegenerative Research and Signaling Lab</span>. All rights reserved.</p>
-      <a href="/admin/" class="admin-link">Admin Login</a>
     </div>
   </footer>
 
@@ -227,26 +245,7 @@ document.addEventListener("click", (e) => {
   }
 });
 </script>
-<!-- ===== Interactive 3D Protein Viewer Section ===== -->
-<section class="mol-section bg-light">
-  <div class="container">
-    <h2 class="section-title">Interactive 3D Molecular Viewer</h2>
-    <p style="margin-bottom: 10px; opacity: 0.85;">Drag to rotate, scroll to zoom — explore our target protein structures directly in 3D.</p>
-    <div id="mol-container" class="mol-viewer-box"></div>
-    <div class="mol-controls">
-      <button class="mol-btn" onclick="loadPDB('8JLY')">α-Synuclein Nanobody (8JLY)</button>
-      <button class="mol-btn" onclick="loadPDB('6H6B')">α-Synuclein Fibril (6H6B)</button>
-      <button class="mol-btn" onclick="loadPDB('1XQ8')">α-Synuclein Protein (1XQ8)</button>
-    </div>
-        <div class="mol-style-controls">
-      <button class="mol-btn-sm active" onclick="setMolStyle('cartoon', this)">Cartoon</button>
-      <button class="mol-btn-sm" onclick="setMolStyle('surface', this)">Surface</button>
-      <button class="mol-btn-sm" onclick="setMolStyle('stick', this)">Stick</button>
-      <button class="mol-btn-sm" id="spinBtn" onclick="toggleSpin()">⏸ Pause Spin</button>
-      <button class="mol-btn-sm" onclick="resetMolView()">↺ Reset</button>
-    </div>
-  </div>
-</section>
+
 
 <!-- ===== Ask NRS Lab Chatbot Widget ===== -->
 <button class="chat-fab" onclick="toggleChat()" title="Ask NRS Lab">💬</button>
